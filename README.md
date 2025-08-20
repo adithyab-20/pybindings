@@ -23,11 +23,13 @@ cmake -B build -S . \
   -DCMAKE_TOOLCHAIN_FILE=./vcpkg/scripts/buildsystems/vcpkg.cmake \
   -DCMAKE_CXX_COMPILER=clang++ \
   -G Ninja
-ninja -C build
+
+cd build
+ninja
 
 # Install Python package (from ab_py_calculator directory)
 cd ab_py_calculator
-uv pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 ### Usage

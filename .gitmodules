@@ -1,3 +1,6 @@
 [submodule "vcpkg"]
 	path = vcpkg
 	url = https://github.com/Microsoft/vcpkg.git
+[submodule "deps/ninja"]
+	path = deps/ninja
+	url = https://github.com/ninja-build/ninja.git
