@@ -27,16 +27,16 @@ cmake -B build -S . \
 cd build
 ninja
 
-# Install Python package (from ab_py_calculator directory)
-cd ab_py_calculator
+# Install Python package (from dygraph directory)
+cd dygraph
 uv sync --extra dev
 ```
 
 ### Usage
 
 ```python
-from ab_py_calculator import Calculator
-from ab_py_calculator.ab_calculator import InvalidArgument
+from dygraph import Calculator
+from dygraph.ab_calculator import InvalidArgument
 
 calc = Calculator()
 
@@ -57,7 +57,7 @@ except InvalidArgument as e:
 
 ```bash
 # Navigate to Python package directory
-cd ab_py_calculator
+cd dygraph
 
 # Run tests
 uv run pytest
@@ -76,7 +76,7 @@ uv run python example.py
 
 - **Backend**: scikit-build-core with nanobind
 - **C++ Integration**: CMake with vcpkg package management
-- **Python Package**: `ab-py-calculator` with proper type stubs
+- **Python Package**: `dygraph` with proper type stubs
 
 ## License
 

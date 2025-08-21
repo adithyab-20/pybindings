@@ -3,9 +3,9 @@ requires = ["scikit-build-core", "nanobind"]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "ab-py-calculator"
+name = "dygraph"
 version = "0.1.0"
-description = "Calculator with C++ core and Python interface"
+description = ""
 
 readme = "README.md"
 license = {text = "MIT"}
@@ -21,14 +21,13 @@ dev = [
 ]
 
 [tool.scikit-build]
-# Use the parent directory's CMakeLists.txt which already has Python bindings
 cmake.source-dir = ".."
 # Build directory (can be customized)
 build-dir = "build/{wheel_tag}"
 # Install directory for the wheel
 install.components = ["python"]
 # Include Python files in the wheel
-wheel.packages = ["ab_py_calculator"]
+wheel.packages = ["dygraph"]
 
 [tool.ruff]
 line-length = 88

@@ -135,17 +135,16 @@ if(Python_FOUND)
     find_package(nanobind CONFIG QUIET)
     if(nanobind_FOUND)
         # Create Python extension module
-        nanobind_add_module(_dy_ninja_graph py_bindings.cpp)
+        nanobind_add_module(dygraph._core py_bindings.cpp)
         
         # Link against our C++ library
-        target_link_libraries(_dy_ninja_graph PRIVATE dy_ninja_graph)
+        target_link_libraries(dygraph._core PRIVATE dy_ninja_graph)
         
         # Configure installation
-        install(TARGETS _dy_ninja_graph 
-                LIBRARY DESTINATION . 
+        install(TARGETS dygraph._core 
+                LIBRARY DESTINATION dygraph 
                 COMPONENT python)
-                
-        message(STATUS "Python bindings enabled - module: _dy_ninja_graph")
+        message(STATUS "Python bindings enabled - module: dygraph._core")
     else()
         message(STATUS "nanobind not found - Python bindings disabled")
     endif()
