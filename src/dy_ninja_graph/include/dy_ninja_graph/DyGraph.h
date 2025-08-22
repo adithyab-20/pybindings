@@ -1,6 +1,7 @@
 // src/dy_ninja_graph/include/dy_ninja_graph/DyGraph.h
 #pragma once
 
+#include <filesystem>
 #include <memory>
 #include <string>
 #include <vector>
@@ -38,6 +39,10 @@ class DyGraph {
    */
   DyGraph& operator=(DyGraph&& other) noexcept;
 
+  static DyGraph fromState(const std::filesystem::path& path);
+  static DyGraph fromNinjaFile(const std::filesystem::path& build_dir);
+  static DyGraph fromProject(const std::filesystem::path& build_dir);
+
   /**
    * @brief Add a build rule
    *
@@ -68,6 +73,8 @@ class DyGraph {
    */
   [[nodiscard]] std::vector<std::string> get_dependencies(
       const std::string& target) const;
+
+  void saveState(const std::filesystem::path& path) const;
 
   /**
    * @brief Build a target
@@ -118,6 +125,7 @@ class DyGraph {
 
  private:
   class Impl;
+  DyGraph(std::unique_ptr<Impl> pimpl);
   std::unique_ptr<Impl> pimpl_;
 };
 

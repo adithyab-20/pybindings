@@ -44,8 +44,8 @@ TEST_F(DyGraphTest, CanAddRule) {
   DyGraph graph;
   graph.add_rule("copy", "cp $in $out");
 
-  // Adding duplicate rule should throw
-  EXPECT_THROW(graph.add_rule("copy", "different command"), std::runtime_error);
+  // Adding duplicate rule should be a no-op (no exception)
+  EXPECT_NO_THROW(graph.add_rule("copy", "different command"));
 }
 
 TEST_F(DyGraphTest, CanAddEdge) {
@@ -72,9 +72,10 @@ TEST_F(DyGraphTest, CanGetDependencies) {
   EXPECT_FALSE(deps.empty());
 }
 
-TEST_F(DyGraphTest, ThrowsOnUnknownTarget) {
+TEST_F(DyGraphTest, ReturnsEmptyForUnknownTarget) {
   const DyGraph graph;
-  EXPECT_THROW(graph.get_dependencies("nonexistent.txt"), std::runtime_error);
+  auto deps = graph.get_dependencies("nonexistent.txt");
+  EXPECT_TRUE(deps.empty());
 }
 
 TEST_F(DyGraphTest, CanGenerateGraphviz) {

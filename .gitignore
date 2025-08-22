@@ -2,6 +2,8 @@
 *.d
 *.cache
 *.cursor
+/test_repo/
+*dygraph.md
 
 # Python
 __pycache__/

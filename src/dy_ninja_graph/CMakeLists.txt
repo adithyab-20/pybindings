@@ -33,6 +33,7 @@ set(NINJA_SOURCES
     
     # Parsing
     "${CMAKE_SOURCE_DIR}/deps/ninja/src/parser.cc"          # Base parser
+    "${CMAKE_SOURCE_DIR}/deps/ninja/src/manifest_parser.cc" # Manifest parser
     "${CMAKE_SOURCE_DIR}/deps/ninja/src/version.cc"         # Version handling
     "${CMAKE_SOURCE_DIR}/deps/ninja/src/debug_flags.cc"     # Global debug flags
     
@@ -135,16 +136,16 @@ if(Python_FOUND)
     find_package(nanobind CONFIG QUIET)
     if(nanobind_FOUND)
         # Create Python extension module
-        nanobind_add_module(dygraph._core py_bindings.cpp)
+        nanobind_add_module(_core py_bindings.cpp)
         
         # Link against our C++ library
-        target_link_libraries(dygraph._core PRIVATE dy_ninja_graph)
+        target_link_libraries(_core PRIVATE dy_ninja_graph)
         
-        # Configure installation
-        install(TARGETS dygraph._core 
-                LIBRARY DESTINATION dygraph 
+        # Configure installation for scikit-build-core
+        install(TARGETS _core 
+                LIBRARY DESTINATION dygraph
                 COMPONENT python)
-        message(STATUS "Python bindings enabled - module: dygraph._core")
+        message(STATUS "Python bindings enabled - module: _core")
     else()
         message(STATUS "nanobind not found - Python bindings disabled")
     endif()
@@ -162,6 +163,7 @@ if(GTest_FOUND)
         tests/test_dy_graph.cpp
         tests/test_build_execution.cpp
         tests/test_graph_visualization.cpp
+        tests/test_persistence.cpp
     )
     
     # Link against our library and GoogleTest
